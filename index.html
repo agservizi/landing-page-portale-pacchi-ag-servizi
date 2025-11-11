@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Segnala pacchi fuori dai punti di ritiro - Pickup CoreSuite">
+    <title>Segnalazione Pacchi | Pickup CoreSuite</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="logo-section">
+                    <div class="logo-container">
+                        <svg class="logo-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 8L56 20V44L32 56L8 44V20L32 8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M32 8V32M32 32L56 20M32 32L8 20M32 32V56M32 32L56 44M32 32L8 44" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <h1 class="main-title">
+                        <span class="title-line">Pickup</span>
+                        <span class="title-line highlight">CoreSuite</span>
+                    </h1>
+                </div>
+                
+                <p class="hero-description">
+                    Segnala pacchi fuori dai punti di ritiro ufficiali
+                </p>
+
+                <div class="carriers-grid">
+                    <div class="carrier-badge" data-carrier="puntoposte">
+                        <span class="carrier-name">PuntoPoste</span>
+                    </div>
+                    <div class="carrier-badge" data-carrier="brt">
+                        <span class="carrier-name">BRT</span>
+                    </div>
+                    <div class="carrier-badge" data-carrier="fermopoint">
+                        <span class="carrier-name">FermoPoint</span>
+                    </div>
+                    <div class="carrier-badge" data-carrier="inpost">
+                        <span class="carrier-name">InPost</span>
+                    </div>
+                    <div class="carrier-badge" data-carrier="gls">
+                        <span class="carrier-name">GLS</span>
+                    </div>
+                </div>
+
+                <button class="cta-button" id="openFormBtn">
+                    <span class="button-text">Inizia Segnalazione</span>
+                    <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-number" data-target="1247">0</div>
+                    <div class="stat-label">Segnalazioni Totali</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-number" data-target="98">0</div>
+                    <div class="stat-label">% Risolte</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-number" data-target="24">0</div>
+                    <div class="stat-label">Ore Risposta Media</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Form -->
+    <div class="modal" id="reportModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-container">
+            <button class="modal-close" id="closeModalBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <div class="modal-content">
+                <h2 class="modal-title">Segnala un Pacco</h2>
+                <p class="modal-subtitle">Compila il form per segnalare un pacco fuori dal punto di ritiro</p>
+
+                <form class="report-form" id="reportForm" method="POST" action="submit.php">
+                    <div class="form-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-steps">
+                            <div class="progress-step active" data-step="1">
+                                <span class="step-number">1</span>
+                                <span class="step-label">Corriere</span>
+                            </div>
+                            <div class="progress-step" data-step="2">
+                                <span class="step-number">2</span>
+                                <span class="step-label">Dettagli</span>
+                            </div>
+                            <div class="progress-step" data-step="3">
+                                <span class="step-number">3</span>
+                                <span class="step-label">Contatti</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: Carrier Selection -->
+                    <div class="form-step active" data-step="1">
+                        <div class="form-group">
+                            <label class="form-label required">Seleziona Corriere</label>
+                            <div class="carrier-select-grid">
+                                <label class="carrier-radio">
+                                    <input type="radio" name="carrier" value="puntoposte" required>
+                                    <div class="carrier-radio-content">
+                                        <span class="carrier-radio-icon">📮</span>
+                                        <span class="carrier-radio-name">PuntoPoste</span>
+                                    </div>
+                                </label>
+                                <label class="carrier-radio">
+                                    <input type="radio" name="carrier" value="brt" required>
+                                    <div class="carrier-radio-content">
+                                        <span class="carrier-radio-icon">🚚</span>
+                                        <span class="carrier-radio-name">BRT</span>
+                                    </div>
+                                </label>
+                                <label class="carrier-radio">
+                                    <input type="radio" name="carrier" value="fermopoint" required>
+                                    <div class="carrier-radio-content">
+                                        <span class="carrier-radio-icon">📍</span>
+                                        <span class="carrier-radio-name">FermoPoint</span>
+                                    </div>
+                                </label>
+                                <label class="carrier-radio">
+                                    <input type="radio" name="carrier" value="inpost" required>
+                                    <div class="carrier-radio-content">
+                                        <span class="carrier-radio-icon">🔒</span>
+                                        <span class="carrier-radio-name">InPost</span>
+                                    </div>
+                                </label>
+                                <label class="carrier-radio">
+                                    <input type="radio" name="carrier" value="gls" required>
+                                    <div class="carrier-radio-content">
+                                        <span class="carrier-radio-icon">📦</span>
+                                        <span class="carrier-radio-name">GLS</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Package Details -->
+                    <div class="form-step" data-step="2">
+                        <div class="form-group">
+                            <label class="form-label required" for="trackingCode">Codice Tracciamento</label>
+                            <input type="text" id="trackingCode" name="tracking_code" class="form-input" placeholder="Es: ABC123456789" required>
+                            <span class="form-hint">Inserisci il codice di tracciamento del pacco</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label required" for="pickupPoint">Punto di Ritiro Previsto</label>
+                            <input type="text" id="pickupPoint" name="pickup_point" class="form-input" placeholder="Es: Via Roma 123, Milano" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label required" for="currentLocation">Posizione Attuale del Pacco</label>
+                            <input type="text" id="currentLocation" name="current_location" class="form-input" placeholder="Es: Via Verdi 45, Milano" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="description">Descrizione Problema</label>
+                            <textarea id="description" name="description" class="form-textarea" rows="4" placeholder="Descrivi il problema riscontrato (opzionale)"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Contact Information -->
+                    <div class="form-step" data-step="3">
+                        <div class="form-group">
+                            <label class="form-label required" for="fullName">Nome Completo</label>
+                            <input type="text" id="fullName" name="full_name" class="form-input" placeholder="Mario Rossi" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label required" for="email">Email</label>
+                                <input type="email" id="email" name="email" class="form-input" placeholder="mario.rossi@email.com" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label required" for="phone">Telefono</label>
+                                <input type="tel" id="phone" name="phone" class="form-input" placeholder="+39 333 1234567" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-checkbox">
+                                <input type="checkbox" name="privacy" required>
+                                <span class="checkbox-label">
+                                    Accetto i <a href="#" class="link">termini e condizioni</a> e la <a href="#" class="link">privacy policy</a>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Form Navigation -->
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-secondary" id="prevBtn" style="display: none;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 12H5M12 19l-7-7 7-7"/>
+                            </svg>
+                            Indietro
+                        </button>
+                        <button type="button" class="btn btn-primary" id="nextBtn">
+                            Avanti
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                        <button type="submit" class="btn btn-success" id="submitBtn" style="display: none;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 6L9 17l-5-5"/>
+                            </svg>
+                            Invia Segnalazione
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Success Message -->
+                <div class="success-message" id="successMessage" style="display: none;">
+                    <div class="success-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <path d="M22 4L12 14.01l-3-3"/>
+                        </svg>
+                    </div>
+                    <h3 class="success-title">Segnalazione Inviata!</h3>
+                    <p class="success-text">Grazie per la tua segnalazione. Il nostro team la prenderà in carico al più presto.</p>
+                    <button class="btn btn-primary" id="newReportBtn">Nuova Segnalazione</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Section -->
+    <section class="info-section">
+        <div class="container">
+            <h2 class="section-title">Come Funziona</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">1️⃣</div>
+                    <h3 class="info-title">Seleziona il Corriere</h3>
+                    <p class="info-text">Scegli tra PuntoPoste, BRT, FermoPoint, InPost o GLS</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">2️⃣</div>
+                    <h3 class="info-title">Compila i Dettagli</h3>
+                    <p class="info-text">Inserisci codice tracciamento e posizione del pacco</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">3️⃣</div>
+                    <h3 class="info-title">Invia la Segnalazione</h3>
+                    <p class="info-text">Riceverai aggiornamenti via email sul progresso</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <svg class="footer-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M32 8L56 20V44L32 56L8 44V20L32 8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="footer-brand-text">Pickup CoreSuite</span>
+                </div>
+                <div class="footer-links">
+                    <a href="https://pickup.coresuite.it" class="footer-link">pickup.coresuite.it</a>
+                    <span class="footer-separator">•</span>
+                    <a href="#" class="footer-link">Privacy</a>
+                    <span class="footer-separator">•</span>
+                    <a href="#" class="footer-link">Termini</a>
+                </div>
+                <div class="footer-copy">
+                    © 2025 CoreSuite. Tutti i diritti riservati.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
